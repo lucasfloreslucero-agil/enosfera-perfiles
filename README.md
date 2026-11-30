@@ -5,7 +5,9 @@ Versión de la landing en la que el contenido se ordena según cómo quiere part
 - **Sitio publicado:** https://enosfera.com.ar/ (versión oficial). La dirección de GitHub Pages redirige al dominio.
 - **Dominio:** DNS en Cloudflare (cuenta de Lucho), con cuatro registros A a GitHub Pages y `www` como CNAME a `lucasfloreslucero-agil.github.io`, todos sin proxy. El archivo `CNAME` del repo conecta el dominio; HTTPS es obligatorio. La página anterior "Muy pronto" sigue en el Worker `enosfera` de Cloudflare, sin dominio.
 - **Publicación:** GitHub Pages desde la rama `main` (raíz). Cada push a `main` actualiza el sitio.
-- **Estado:** en revisión. La página lleva `noindex`.
+- **Estado:** publicada y abierta a buscadores (`robots.txt` y `sitemap.xml` en la raíz). Términos y Privacidad siguen con `noindex` mientras sean preliminares.
+- **Vista previa al compartir:** `assets/img/og-enosfera.jpg` (1200 × 630), con etiquetas Open Graph en `index.html`.
+- **Links de difusión:** pestaña "Links de difusión" de la planilla Enosfera · Postulaciones, con un link con UTM por canal y perfil (campaña `lanzamiento`).
 
 ## Cómo funciona
 
@@ -79,9 +81,8 @@ El ID de medición de GA4 es `G-HYF91GGXC4`.
 
 Cada postulación enviada manda el evento `generate_lead` con `tipo`, `perfil` y `recorrido`, sin datos personales. Los tres parámetros están registrados como dimensiones personalizadas ("Tipo de postulación", "Perfil postulado" y "Perfil del recorrido"). Cuando llegue la primera postulación real, hay que marcar `generate_lead` como evento clave (Administrar → Eventos → Eventos recientes → estrella); Analytics no deja hacerlo antes de recibirlo. La política de privacidad (punto 10) informa el uso de Analytics.
 
-## Pendientes antes de difundir
+## Pendientes
 
+- Completar titular o razón social, CUIT y domicilio en Términos y Privacidad.
 - Validar con asesoría legal las afirmaciones sobre preventas, devoluciones, transferencias y cargos.
-- Conectar Términos, Privacidad y Botón de arrepentimiento a documentos reales.
-- Pasar al dominio propio, con email de contacto y redes oficiales.
-- Sacar `noindex` de `index.html`.
+- Agregar el Botón de arrepentimiento cuando la plataforma venda.
