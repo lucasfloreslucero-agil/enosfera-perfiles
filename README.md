@@ -2,7 +2,8 @@
 
 Versión de la landing en la que el contenido se ordena según cómo quiere participar cada persona. Parte de [enosfera-ecosistema](https://github.com/lucasfloreslucero-agil/enosfera-ecosistema), que queda sin cambios, y suma la sección "Qué ganás" de [enosfera-fundadores](https://github.com/lucasfloreslucero-agil/enosfera-fundadores).
 
-- **Sitio publicado:** https://lucasfloreslucero-agil.github.io/enosfera-perfiles/
+- **Sitio publicado:** https://enosfera.com.ar/ (versión oficial). La dirección de GitHub Pages redirige al dominio.
+- **Dominio:** DNS en Cloudflare (cuenta de Lucho), con cuatro registros A a GitHub Pages y `www` como CNAME a `lucasfloreslucero-agil.github.io`, todos sin proxy. El archivo `CNAME` del repo conecta el dominio; HTTPS es obligatorio. La página anterior "Muy pronto" sigue en el Worker `enosfera` de Cloudflare, sin dominio.
 - **Publicación:** GitHub Pages desde la rama `main` (raíz). Cada push a `main` actualiza el sitio.
 - **Estado:** en revisión. La página lleva `noindex`.
 
