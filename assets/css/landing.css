@@ -236,13 +236,20 @@ ol.start-grid{margin-bottom:0}
 .sec:not(.sec--white) .example{background:var(--surface)}
 #recorrido>[data-block]{transition:opacity var(--dur-slow) var(--ease)}
 
-/* ---- Cartel de bienvenida e indicador de perfil ---- */
-.welcome{max-width:600px}
-.welcome .sheet{display:flex;flex-direction:column;gap:12px}
-.welcome h2{margin:12px 0 0}
-.welcome__opts{margin-top:12px;max-width:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.welcome__skip{align-self:center;margin-top:8px;min-height:44px}
-.welcome::backdrop{background:var(--overlay);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+/* ---- Primera pantalla: elegir perfil ---- */
+.chooser{min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);box-sizing:border-box;display:flex;align-items:center;background:var(--primary-soft);border-bottom:1px solid var(--border)}
+.chooser__in{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.chooser__t{margin:16px 0 0;max-width:760px}
+.chooser__lead{margin:20px 0 0;max-width:560px}
+.chooser__opts{margin-top:40px;width:100%;max-width:880px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));text-align:left}
+.chooser__opts .persona__opt{min-height:88px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+.chooser__skip{margin-top:28px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.chooser__skip i{font-size:16px}
+@media (max-width:700px){
+  .chooser{min-height:calc(100svh - 60px);padding-top:40px;padding-bottom:40px}
+  .chooser__opts{margin-top:28px}
+  .chooser__opts .persona__opt{min-height:68px}
+}
 .persona-now{margin:20px 0 0;font:400 14px/20px var(--font-body);color:var(--text-secondary)}
 .persona-now b{color:var(--text)}
 .persona-switch{margin:24px 0 0}

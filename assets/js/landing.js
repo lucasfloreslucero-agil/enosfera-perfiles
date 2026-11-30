@@ -360,10 +360,6 @@
   }
 
   var ETIQUETAS = { productor: 'Productor', sommelier: 'Sommelier', creador: 'Creador de contenido', miembro: 'Disfruto el vino' };
-  var CLAVE_GUARDADA = 'enosfera-perfil';
-
-  function guardar(valor) { try { localStorage.setItem(CLAVE_GUARDADA, valor); } catch (e) {} }
-  function leerGuardado() { try { return localStorage.getItem(CLAVE_GUARDADA); } catch (e) { return null; } }
   function marcarUrl(valor) {
     try {
       var u = new URL(location.href);
@@ -406,40 +402,50 @@
     marcarUrl(clave);
   }
 
-  /* ---------- Cartel de bienvenida: cómo querés ver la landing ---------- */
-  var bienvenida = $('#bienvenida');
-  var elegido = false;
-
-  function elegir(valor) {
-    elegido = true;
-    if (PERSONAS[valor]) aplicarPersona(valor); else verGeneral(valor);
-    guardar(valor);
-    if (bienvenida.open) bienvenida.close();
-    // Siempre se vuelve arriba, para ver cómo cambió la primera pantalla.
-    if (window.scrollY > 0) {
-      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    }
+  /* ---------- Primera pantalla: elegir cómo conocer Enosfera ---------- */
+  // Al elegir, se actualiza la landing y se pasa a la pantalla siguiente (el hero),
+  // donde el teléfono ya muestra el perfil elegido.
+  function irA(el, suave) {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = el.getBoundingClientRect().top + window.scrollY - ($('.site-header').offsetHeight || 0);
+    var html = document.documentElement;
+    // El CSS tiene scroll suave global: para los saltos instantáneos se desactiva un momento.
+    if (!suave || reduce) html.style.scrollBehavior = 'auto';
+    window.scrollTo({ top: Math.max(0, top), behavior: suave && !reduce ? 'smooth' : 'auto' });
+    if (!suave || reduce) html.style.scrollBehavior = '';
   }
-  function abrirBienvenida() {
-    elegido = false;
-    $$('[data-elegir]', bienvenida).forEach(function (b) {
-      b.setAttribute('aria-pressed', (b.dataset.elegir === (persona || '')) ? 'true' : 'false');
+  function marcarElegido(valor) {
+    $$('[data-elegir]').forEach(function (b) {
+      if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', b.dataset.elegir === valor ? 'true' : 'false');
     });
-    bienvenida.showModal();
+  }
+  function elegir(valor, suave) {
+    if (PERSONAS[valor]) aplicarPersona(valor); else verGeneral(valor);
+    marcarElegido(valor);
+    // Se espera un cuadro para que el reordenamiento del contenido ya esté aplicado.
+    requestAnimationFrame(function () { irA($('#inicio'), suave !== false); });
   }
 
   $$('[data-elegir]').forEach(function (b) {
     b.addEventListener('click', function () { elegir(b.dataset.elegir); });
   });
-  $$('[data-cambiar]').forEach(function (b) { b.addEventListener('click', abrirBienvenida); });
-  // Cerrar con Escape equivale a "Prefiero ver todo" (solo la primera vez).
-  bienvenida.addEventListener('close', function () {
-    if (!elegido && !leerGuardado()) { guardar('todos'); verGeneral('todos'); }
+  // "Cambiar perfil" vuelve a la primera pantalla.
+  $$('[data-cambiar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      irA($('#elegir'), true);
+      var actual = $('#elegir [aria-pressed="true"]') || $('#elegir [data-elegir]');
+      actual.focus({ preventScroll: true });
+    });
   });
 
-  var inicial = new URLSearchParams(location.search).get('perfil') || leerGuardado();
-  if (PERSONAS[inicial]) aplicarPersona(inicial);
-  else if (inicial === 'miembro' || inicial === 'todos') verGeneral(inicial);
-  else { verGeneral(null); bienvenida.showModal(); }
+  // Con ?perfil= en el link, la landing se abre ya personalizada y directo en el hero.
+  var inicial = new URLSearchParams(location.search).get('perfil');
+  if (PERSONAS[inicial] || inicial === 'miembro') {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    elegir(inicial, false);
+    // Las fuentes cambian el alto de la primera pantalla: se vuelve a ubicar el hero cuando cargan.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { irA($('#inicio'), false); });
+  } else {
+    verGeneral(null);
+  }
 })();

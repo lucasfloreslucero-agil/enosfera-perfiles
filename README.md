@@ -8,7 +8,7 @@ Versión de la landing en la que el contenido se ordena según cómo quiere part
 
 ## Cómo funciona
 
-1. Al entrar aparece un cartel sobre la landing: **"¿Cómo te gustaría conocer Enosfera?"**, con Productor, Sommelier, Creador de contenido y "Disfruto el vino", más "Prefiero ver todo". Al elegir, la landing se actualiza sin moverse de la primera pantalla, que sigue contando qué es Enosfera. Debajo de los botones se lee el perfil elegido y un link para cambiarlo. La elección se recuerda en ese navegador; con `?perfil=` en el link, el cartel no aparece. "Disfruto el vino", "Prefiero ver todo" o cerrar con Escape muestran la versión general.
+1. La primera pantalla de la landing pregunta **"¿Cómo te gustaría conocer Enosfera?"**, con Productor, Sommelier, Creador de contenido y "Disfruto el vino", más "Prefiero ver todo". Al elegir, la landing se actualiza y baja a la pantalla siguiente, que cuenta qué es Enosfera y muestra el teléfono del perfil elegido. Debajo de los botones se lee el perfil y "Cambiar perfil", que vuelve a la primera pantalla. Con `?perfil=` en el link, la landing se abre ya personalizada y directo en esa segunda pantalla. "Disfruto el vino" y "Prefiero ver todo" muestran la versión general.
 2. Al elegir, aparece una introducción para ese perfil y se reordena el recorrido:
 
 | Perfil | Orden de las secciones | Ejemplo de cobro |
