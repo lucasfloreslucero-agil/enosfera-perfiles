@@ -83,6 +83,5 @@ Cada postulación enviada manda el evento `generate_lead` con `tipo`, `perfil` y
 
 ## Pendientes
 
-- Completar titular o razón social, CUIT y domicilio en Términos y Privacidad.
 - Validar con asesoría legal las afirmaciones sobre preventas, devoluciones, transferencias y cargos.
 - Agregar el Botón de arrepentimiento cuando la plataforma venda.
