@@ -346,6 +346,8 @@
     });
     var grid = $('#que-hacer .sell-grid');
     tarjetas.forEach(function (k) { grid.appendChild($('[data-card="' + k + '"]', grid)); });
+    // Avisa a motion.js para que las secciones reordenadas vuelvan a animarse al aparecer.
+    document.dispatchEvent(new CustomEvent('enosfera:orden'));
   }
 
   // El teléfono del hero muestra un perfil de ejemplo acorde a lo elegido.
