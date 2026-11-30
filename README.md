@@ -38,6 +38,12 @@ Para que la página no se alargue: "Para quién es" (lo reemplaza el selector), 
 - `scripts/google-sheets/Code.gs` — script de la planilla de postulaciones.
 - `scripts/dev-server.js` — servidor local: `node scripts/dev-server.js` → http://localhost:4328
 
+## Contenido
+
+- **Preventas:** se usa siempre "preventa", no "compra anticipada".
+- **Preguntas frecuentes:** doce preguntas, sin temas repetidos. Las ocho primeras vienen de enosfera-fundadores.
+- **Sin "Botón de arrepentimiento"** en el pie. Va a ser obligatorio cuando la plataforma venda.
+
 ## Formulario
 
 Envía a la misma planilla que las otras versiones. El dato `landing: "Enosfera · perfiles"` viaja en el envío, pero el script actual no lo guarda. Para revisar los estados sin enviar nada: `?demo=ok` o `?demo=error`.
