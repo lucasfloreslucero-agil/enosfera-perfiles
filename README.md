@@ -1,0 +1,50 @@
+# Enosfera · landing por perfil
+
+Versión de la landing en la que el contenido se ordena según cómo quiere participar cada persona. Parte de [enosfera-ecosistema](https://github.com/lucasfloreslucero-agil/enosfera-ecosistema), que queda sin cambios, y suma la sección "Qué ganás" de [enosfera-fundadores](https://github.com/lucasfloreslucero-agil/enosfera-fundadores).
+
+- **Sitio publicado:** https://lucasfloreslucero-agil.github.io/enosfera-perfiles/
+- **Publicación:** GitHub Pages desde la rama `main` (raíz). Cada push a `main` actualiza el sitio.
+- **Estado:** en revisión. La página lleva `noindex`.
+
+## Cómo funciona
+
+1. La primera pantalla cuenta qué es Enosfera y pregunta **"Me interesa participar como"**: Productor, Sommelier o Creador de contenido. Quien solo quiere disfrutar el vino tiene un link para sumarse como miembro.
+2. Al elegir, aparece una introducción para ese perfil y se reordena el recorrido:
+
+| Perfil | Orden de las secciones | Ejemplo de cobro |
+|---|---|---|
+| Sin elegir | Qué ganás · Qué podés hacer · Preventas · Cómo se cobra | Una cata a $ 50.000 |
+| Productor | Preventas · Qué ganás · Qué podés hacer · Cómo se cobra | Una visita a la bodega a $ 50.000 |
+| Sommelier | Qué ganás · Cómo se cobra · Qué podés hacer · Preventas | Una cata a $ 50.000 |
+| Creador de contenido | Qué ganás · Cómo se cobra · Qué podés hacer · Preventas | Un curso a $ 50.000 |
+
+   También cambia el orden de las tarjetas de "Qué podés hacer" y queda preseleccionado el perfil en el formulario.
+3. Después siguen las secciones comunes: ecosistema conectado, miembros, cómo participar, preguntas frecuentes y cierre.
+
+Cada perfil tiene su link para compartir o usar en campañas: `?perfil=productor`, `?perfil=sommelier` o `?perfil=creador`.
+
+Los textos de cada perfil y el orden están en `PERSONAS`, dentro de `assets/js/landing.js`.
+
+## Qué se sacó respecto de Ecosistema
+
+Para que la página no se alargue: "Para quién es" (lo reemplaza el selector), "El propósito", "Cómo funciona" y "Herramientas" (lo reemplaza "Qué ganás").
+
+## Estructura
+
+- `index.html` — la landing completa (sitio estático, sin build).
+- `assets/css/tokens.css` — tokens del sistema de diseño (no editar a mano).
+- `assets/css/landing.css` — estilos de la landing.
+- `assets/js/landing.js` — selector de perfil, recorrido, formulario y gráfico de comunidades.
+- `scripts/google-sheets/Code.gs` — script de la planilla de postulaciones.
+- `scripts/dev-server.js` — servidor local: `node scripts/dev-server.js` → http://localhost:4328
+
+## Formulario
+
+Envía a la misma planilla que las otras versiones. El dato `landing: "Enosfera · perfiles"` viaja en el envío, pero el script actual no lo guarda. Para revisar los estados sin enviar nada: `?demo=ok` o `?demo=error`.
+
+## Pendientes antes de difundir
+
+- Validar con asesoría legal las afirmaciones sobre preventas, devoluciones, transferencias y cargos.
+- Conectar Términos, Privacidad y Botón de arrepentimiento a documentos reales.
+- Pasar al dominio propio, con email de contacto y redes oficiales.
+- Sacar `noindex` de `index.html`.
