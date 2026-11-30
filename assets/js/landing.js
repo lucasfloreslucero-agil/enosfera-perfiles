@@ -359,11 +359,42 @@
     $('#hero-mock').setAttribute('aria-label', TELEFONO[clave]);
   }
 
-  function aplicarPersona(clave, desplazar) {
+  var ETIQUETAS = { productor: 'Productor', sommelier: 'Sommelier', creador: 'Creador de contenido', miembro: 'Disfruto el vino' };
+  var CLAVE_GUARDADA = 'enosfera-perfil';
+
+  function guardar(valor) { try { localStorage.setItem(CLAVE_GUARDADA, valor); } catch (e) {} }
+  function leerGuardado() { try { return localStorage.getItem(CLAVE_GUARDADA); } catch (e) { return null; } }
+  function marcarUrl(valor) {
+    try {
+      var u = new URL(location.href);
+      if (valor) u.searchParams.set('perfil', valor); else u.searchParams.delete('perfil');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  function indicador(texto, accion) {
+    $('#persona-now-t').innerHTML = texto;
+    $('#persona-now [data-cambiar]').textContent = accion || 'Cambiar perfil';
+  }
+
+  // Vista general: sin introducción por perfil, orden base y el teléfono de la sommelier.
+  function verGeneral(clave) {
+    persona = null;
+    intro.hidden = true;
+    mostrarTelefono('sommelier');
+    $('#hero-mock').setAttribute('aria-label', TELEFONO.sommelier);
+    $('#ej-titulo').textContent = 'Una cata a $ 50.000';
+    $('#ej-boton').textContent = 'Reservá tu lugar';
+    ordenar(ORDEN_BASE, TARJETAS_BASE);
+    marcarUrl(clave === 'miembro' ? 'miembro' : null);
+    if (clave === 'miembro') indicador('Estás viendo Enosfera como <b>' + ETIQUETAS.miembro + '</b>.');
+    else indicador('Estás viendo la versión general.', 'Elegir un perfil');
+  }
+
+  function aplicarPersona(clave) {
     var c = PERSONAS[clave];
     if (!c) return;
     persona = clave;
-    $$('[data-persona]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.persona === clave ? 'true' : 'false'); });
+    indicador('Estás viendo Enosfera como <b>' + ETIQUETAS[clave] + '</b>.');
     $('#pv-eyebrow').textContent = c.eyebrow;
     $('#pv-titulo').textContent = c.titulo;
     $('#pv-texto').textContent = c.texto;
@@ -372,23 +403,43 @@
     intro.hidden = false;
     mostrarTelefono(clave);
     ordenar(c.orden, c.tarjetas);
-    try {
-      var u = new URL(location.href);
-      u.searchParams.set('perfil', clave);
-      history.replaceState(null, '', u.pathname + u.search + u.hash);
-    } catch (e) {}
-    if (desplazar) {
-      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      intro.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      $('#pv-titulo').setAttribute('tabindex', '-1');
-      $('#pv-titulo').focus({ preventScroll: true });
-    }
+    marcarUrl(clave);
   }
 
-  $$('[data-persona]').forEach(function (b) {
-    b.addEventListener('click', function () { aplicarPersona(b.dataset.persona, true); });
+  /* ---------- Cartel de bienvenida: cómo querés ver la landing ---------- */
+  var bienvenida = $('#bienvenida');
+  var elegido = false;
+
+  function elegir(valor) {
+    elegido = true;
+    if (PERSONAS[valor]) aplicarPersona(valor); else verGeneral(valor);
+    guardar(valor);
+    if (bienvenida.open) bienvenida.close();
+    // Siempre se vuelve arriba, para ver cómo cambió la primera pantalla.
+    if (window.scrollY > 0) {
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+  function abrirBienvenida() {
+    elegido = false;
+    $$('[data-elegir]', bienvenida).forEach(function (b) {
+      b.setAttribute('aria-pressed', (b.dataset.elegir === (persona || '')) ? 'true' : 'false');
+    });
+    bienvenida.showModal();
+  }
+
+  $$('[data-elegir]').forEach(function (b) {
+    b.addEventListener('click', function () { elegir(b.dataset.elegir); });
   });
-  var inicial = new URLSearchParams(location.search).get('perfil');
-  if (PERSONAS[inicial]) aplicarPersona(inicial, false);
-  else ordenar(ORDEN_BASE, TARJETAS_BASE);
+  $$('[data-cambiar]').forEach(function (b) { b.addEventListener('click', abrirBienvenida); });
+  // Cerrar con Escape equivale a "Prefiero ver todo" (solo la primera vez).
+  bienvenida.addEventListener('close', function () {
+    if (!elegido && !leerGuardado()) { guardar('todos'); verGeneral('todos'); }
+  });
+
+  var inicial = new URLSearchParams(location.search).get('perfil') || leerGuardado();
+  if (PERSONAS[inicial]) aplicarPersona(inicial);
+  else if (inicial === 'miembro' || inicial === 'todos') verGeneral(inicial);
+  else { verGeneral(null); bienvenida.showModal(); }
 })();

@@ -8,7 +8,7 @@ Versión de la landing en la que el contenido se ordena según cómo quiere part
 
 ## Cómo funciona
 
-1. La primera pantalla cuenta qué es Enosfera y pregunta **"Me interesa participar como"**: Productor, Sommelier o Creador de contenido. Quien solo quiere disfrutar el vino tiene un link para sumarse como miembro.
+1. Al entrar aparece un cartel sobre la landing: **"¿Cómo te gustaría conocer Enosfera?"**, con Productor, Sommelier, Creador de contenido y "Disfruto el vino", más "Prefiero ver todo". Al elegir, la landing se actualiza sin moverse de la primera pantalla, que sigue contando qué es Enosfera. Debajo de los botones se lee el perfil elegido y un link para cambiarlo. La elección se recuerda en ese navegador; con `?perfil=` en el link, el cartel no aparece. "Disfruto el vino", "Prefiero ver todo" o cerrar con Escape muestran la versión general.
 2. Al elegir, aparece una introducción para ese perfil y se reordena el recorrido:
 
 | Perfil | Orden de las secciones | Ejemplo de cobro |

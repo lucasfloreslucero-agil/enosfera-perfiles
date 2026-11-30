@@ -43,15 +43,11 @@
       <h1 class="h-hero">Un espacio propio para conectar con el mundo del vino.</h1>
       <p class="lead" style="margin-top:24px;max-width:560px">Compartí lo que hacés, construí una comunidad, ofrecé experiencias y desarrollá nuevos proyectos alrededor del vino.</p>
       <p class="hero-who">Creado por y para quienes hacen, comparten y disfrutan el mundo del vino.</p>
-      <div class="persona" role="group" aria-labelledby="persona-l">
-        <p class="persona__l" id="persona-l">Me interesa participar como:</p>
-        <div class="persona__opts">
-          <button type="button" class="persona__opt focusable" data-persona="productor" aria-pressed="false"><i class="eno-icon icon-warehouse" aria-hidden="true"></i><span><b>Productor</b><small>Bodegas, fincas y productores</small></span></button>
-          <button type="button" class="persona__opt focusable" data-persona="sommelier" aria-pressed="false"><i class="eno-icon icon-wine" aria-hidden="true"></i><span><b>Sommelier</b><small>Catas, maridajes y formación</small></span></button>
-          <button type="button" class="persona__opt focusable" data-persona="creador" aria-pressed="false"><i class="eno-icon icon-pen-line" aria-hidden="true"></i><span><b>Creador de contenido</b><small>Publicaciones, cursos y comunidad</small></span></button>
-        </div>
-        <p class="persona__alt">¿Querés descubrir y disfrutar el vino? <button type="button" class="link-btn" data-open="miembro">Sumate como miembro</button></p>
+      <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
+        <button type="button" class="eno-btn eno-btn--primary" data-open="proyecto">Presentá tu proyecto<i class="eno-icon icon-arrow-right" style="font-size:18px" aria-hidden="true"></i></button>
+        <button type="button" class="eno-btn eno-btn--secondary" data-open="miembro">Sumate como miembro</button>
       </div>
+      <p class="persona-now" id="persona-now" aria-live="polite"><span id="persona-now-t">Estás viendo la versión general.</span> <button type="button" class="link-btn" data-cambiar>Elegir perfil</button></p>
     </div>
 
     <div class="hero-mock" role="img" id="hero-mock" aria-label="Ejemplo ilustrativo del perfil de una sommelier en Enosfera, con su próxima cata">
@@ -143,12 +139,7 @@
     <div class="eyebrow" id="pv-eyebrow"></div>
     <h2 class="h-sec" style="margin-top:12px;max-width:820px" id="pv-titulo"></h2>
     <p class="lead" style="margin-top:16px;max-width:720px" id="pv-texto"></p>
-    <div class="persona-switch" role="group" aria-label="Cambiar de perfil">
-      <span class="xs t2">Ver como:</span>
-      <button type="button" class="chip" data-persona="productor" aria-pressed="false">Productor</button>
-      <button type="button" class="chip" data-persona="sommelier" aria-pressed="false">Sommelier</button>
-      <button type="button" class="chip" data-persona="creador" aria-pressed="false">Creador de contenido</button>
-    </div>
+    <p class="persona-switch xs t2">¿No es tu perfil? <button type="button" class="link-btn" data-cambiar>Cambiar perfil</button></p>
   </div>
 </section>
 
@@ -526,6 +517,21 @@
     </div>
   </div>
 </footer>
+
+<dialog class="modal welcome" id="bienvenida" aria-labelledby="w-t" aria-describedby="w-d">
+  <div class="sheet">
+    <span class="eno-logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M6.08 30 55.06 44A26 26 0 0 1 6.08 30Z" fill="var(--logo-liquid)"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--logo-ring)" stroke-width="6"/></svg><span style="font-size:21.8px">enosfera</span></span>
+    <h2 id="w-t">¿Cómo te gustaría conocer Enosfera?</h2>
+    <p class="t2" id="w-d" style="margin:0">Elegí tu perfil y te mostramos primero lo que más te sirve. Podés cambiarlo cuando quieras.</p>
+    <div class="persona__opts welcome__opts">
+      <button type="button" class="persona__opt focusable" data-elegir="productor"><i class="eno-icon icon-warehouse" aria-hidden="true"></i><span><b>Productor</b><small>Bodegas, fincas y productores</small></span></button>
+      <button type="button" class="persona__opt focusable" data-elegir="sommelier"><i class="eno-icon icon-wine" aria-hidden="true"></i><span><b>Sommelier</b><small>Catas, maridajes y formación</small></span></button>
+      <button type="button" class="persona__opt focusable" data-elegir="creador"><i class="eno-icon icon-pen-line" aria-hidden="true"></i><span><b>Creador de contenido</b><small>Publicaciones, cursos y comunidad</small></span></button>
+      <button type="button" class="persona__opt focusable" data-elegir="miembro"><i class="eno-icon icon-heart" aria-hidden="true"></i><span><b>Disfruto el vino</b><small>Quiero descubrir, aprender y participar</small></span></button>
+    </div>
+    <button type="button" class="link-btn welcome__skip" data-elegir="todos">Prefiero ver todo</button>
+  </div>
+</dialog>
 
 <dialog class="modal" id="modal" aria-labelledby="m-t">
   <div class="sheet">

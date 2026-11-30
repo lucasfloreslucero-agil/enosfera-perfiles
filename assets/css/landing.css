@@ -236,6 +236,17 @@ ol.start-grid{margin-bottom:0}
 .sec:not(.sec--white) .example{background:var(--surface)}
 #recorrido>[data-block]{transition:opacity var(--dur-slow) var(--ease)}
 
+/* ---- Cartel de bienvenida e indicador de perfil ---- */
+.welcome{max-width:600px}
+.welcome .sheet{display:flex;flex-direction:column;gap:12px}
+.welcome h2{margin:12px 0 0}
+.welcome__opts{margin-top:12px;max-width:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.welcome__skip{align-self:center;margin-top:8px;min-height:44px}
+.welcome::backdrop{background:var(--overlay);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.persona-now{margin:20px 0 0;font:400 14px/20px var(--font-body);color:var(--text-secondary)}
+.persona-now b{color:var(--text)}
+.persona-switch{margin:24px 0 0}
+
 /* ---- Teléfono del hero: una variante por perfil ---- */
 .phone__body{padding:0 20px}
 .phone__body:not([hidden]){animation:phone-in var(--dur-slow) var(--ease)}
