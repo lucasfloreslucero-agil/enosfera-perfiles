@@ -51,6 +51,20 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ---------- Menú en celular ---------- */
+  var header = $('.site-header'), toggle = $('.nav-toggle');
+  function menu(abierto) {
+    header.classList.toggle('is-open', abierto);
+    toggle.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    toggle.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+  }
+  if (toggle) {
+    toggle.addEventListener('click', function () { menu(!header.classList.contains('is-open')); });
+    $$('#site-nav a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('is-open')) { menu(false); toggle.focus(); } });
+    document.addEventListener('click', function (e) { if (header.classList.contains('is-open') && !header.contains(e.target)) menu(false); });
+  }
+
   /* ---------- Gráfico de comunidades ---------- */
   var rings = $('#rings');
   if (rings) {

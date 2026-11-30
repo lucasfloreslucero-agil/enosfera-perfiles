@@ -1,7 +1,8 @@
 /* Movimiento de la landing. Todo se desactiva con "reducir movimiento" del sistema. */
 
 /* Evita barra horizontal mientras algo entra desde el costado. */
-body{overflow-x:clip}
+html{overflow-x:clip}
+@supports not (overflow:clip){html{overflow-x:hidden}}
 
 /* ---- Aparición al hacer scroll ----
    Usa la propiedad `translate` para no pisar los `transform` de los estados hover. */
@@ -10,6 +11,8 @@ body{overflow-x:clip}
 .js-anim .reveal--right{translate:32px 0}
 .js-anim .reveal--zoom{translate:0 0;scale:.94;transition-property:opacity,translate,scale}
 .js-anim .reveal.is-in{opacity:1;translate:0 0;scale:1}
+/* En pantallas angostas todo entra desde abajo: lo que entra de costado se sale del ancho. */
+@media (max-width:900px){.js-anim .reveal--left,.js-anim .reveal--right{translate:0 28px}.js-anim .reveal--left.is-in,.js-anim .reveal--right.is-in{translate:0 0}}
 
 /* ---- Primera pantalla y hero ---- */
 .chooser{background:linear-gradient(120deg,var(--primary-soft),var(--bg) 55%,var(--primary-soft));background-size:220% 220%;animation:chooser-bg 16s ease-in-out infinite alternate}
