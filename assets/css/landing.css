@@ -236,6 +236,23 @@ ol.start-grid{margin-bottom:0}
 .sec:not(.sec--white) .example{background:var(--surface)}
 #recorrido>[data-block]{transition:opacity var(--dur-slow) var(--ease)}
 
+/* ---- Teléfono del hero: una variante por perfil ---- */
+.phone__body{padding:0 20px}
+.phone__body:not([hidden]){animation:phone-in var(--dur-slow) var(--ease)}
+@keyframes phone-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.phone__body:not([hidden]){animation:none}}
+.phone__who{display:flex;align-items:flex-end;justify-content:space-between;margin-top:-34px;position:relative;z-index:1}
+.phone__name{margin:12px 0 2px;font:700 28px/32px var(--font-display);letter-spacing:-0.02em}
+.phone__meta{display:flex;align-items:center;gap:6px}
+.phone__stats{margin-top:8px;display:flex;gap:18px}
+.phone__stats b{color:var(--text)}
+.phone__h{margin:14px 0 8px;font:600 22px/28px var(--font-display)}
+@media (max-width:700px){
+  .hero-photo{display:none}
+  .hero-mock{flex-basis:360px;width:360px;height:600px;margin:0 auto;zoom:.75!important;overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+  .hero-mock .mock-note{display:none}
+}
+
 /* Responsive */
 @media (max-width:1000px){
   .site-nav{display:none}

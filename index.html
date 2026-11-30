@@ -54,7 +54,7 @@
       </div>
     </div>
 
-    <div class="hero-mock" role="img" aria-label="Ejemplo ilustrativo del perfil de una sommelier en Enosfera, con su próxima cata y el aviso de una inscripción nueva">
+    <div class="hero-mock" role="img" id="hero-mock" aria-label="Ejemplo ilustrativo del perfil de una sommelier en Enosfera, con su próxima cata">
       <div class="hero-photo"><div class="eno-ph has-img" style="aspect-ratio:42/64;background-image:url(assets/img/hero-racimo.jpg);background-size:cover"></div></div>
       <div class="phone" aria-hidden="true">
         <div class="phone__bar">
@@ -62,15 +62,17 @@
           <span class="eno-btn eno-btn--tertiary eno-btn--sm">Ingresar</span>
         </div>
         <div class="eno-ph has-img" style="aspect-ratio:360/88;background-image:url(assets/img/portada-vina.jpg);background-size:cover"></div>
-        <div style="padding:0 20px">
-          <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:-34px;position:relative;z-index:1">
+
+        <!-- Variante sommelier (también la vista sin perfil elegido) -->
+        <div class="phone__body" data-variant="sommelier">
+          <div class="phone__who">
             <span class="eno-avatar eno-avatar--ring" style="width:76px;height:76px;font-size:30.4px">LB</span>
             <span class="eno-btn eno-btn--primary eno-btn--sm"><i class="eno-icon icon-user-plus" style="font-size:16px"></i>Seguir</span>
           </div>
-          <div style="margin:12px 0 2px;font:700 28px/32px var(--font-display);letter-spacing:-0.02em">Lucía Barrera</div>
-          <div class="xs t2" style="display:flex;align-items:center;gap:6px"><i class="eno-icon icon-map-pin" style="font-size:15px"></i>Sommelier · Luján de Cuyo, Mendoza</div>
-          <div class="xs t2" style="margin-top:8px;display:flex;gap:18px"><span><b style="color:var(--text)">2.480</b> seguidores</span><span><b style="color:var(--text)">3</b> experiencias</span></div>
-          <div style="margin:14px 0 8px;font:600 22px/28px var(--font-display)">Próximas experiencias</div>
+          <div class="phone__name">Lucía Barrera</div>
+          <div class="xs t2 phone__meta"><i class="eno-icon icon-map-pin" style="font-size:15px"></i>Sommelier · Luján de Cuyo, Mendoza</div>
+          <div class="xs t2 phone__stats"><span><b>2.480</b> seguidores</span><span><b>3</b> experiencias</span></div>
+          <div class="phone__h">Próximas experiencias</div>
           <article class="eno-card eno-exp">
             <div class="eno-exp__media">
               <div class="eno-ph has-img" style="background-image:url(assets/img/cata-mesa.jpg);background-size:cover"></div>
@@ -84,9 +86,50 @@
             </div>
           </article>
         </div>
-      </div>
-      <div class="hero-toast" aria-hidden="true">
-        <div class="eno-notice eno-notice--success"><i class="eno-icon icon-circle-check"></i><div><b>Nueva inscripción</b><p>Carolina reservó su lugar en la cata de malbec de altura.</p></div></div>
+
+        <!-- Variante productor -->
+        <div class="phone__body" data-variant="productor" hidden>
+          <div class="phone__who">
+            <span class="eno-avatar eno-avatar--ring" style="width:76px;height:76px;font-size:30.4px">FD</span>
+            <span class="eno-btn eno-btn--primary eno-btn--sm"><i class="eno-icon icon-user-plus" style="font-size:16px"></i>Seguir</span>
+          </div>
+          <div class="phone__name">Finca Dos Acequias</div>
+          <div class="xs t2 phone__meta"><i class="eno-icon icon-map-pin" style="font-size:15px"></i>Productores · Lavalle, Mendoza</div>
+          <div class="xs t2 phone__stats"><span><b>1.950</b> seguidores</span><span><b>1</b> preventa en curso</span></div>
+          <div class="phone__h">Preventa en curso</div>
+          <article class="eno-card">
+            <div style="position:relative">
+              <div class="eno-ph has-img" style="aspect-ratio:16/9;background-image:url(assets/img/cosecha-cajon.jpg);background-size:cover"></div>
+              <div style="position:absolute;left:12px;top:12px"><span class="eno-tag eno-tag--exclusivo"><i class="eno-icon icon-ticket"></i>Preventa</span></div>
+            </div>
+            <div class="eno-exp__body">
+              <div><h3>Criolla, primera cosecha</h3></div>
+              <div class="bar"><div style="width:86%"></div></div>
+              <div class="eno-exp__meta"><span><i class="eno-icon icon-package"></i>86 de 100 cajas · cierra el 28/2</span></div>
+              <div class="eno-exp__foot"><span class="eno-pricebox"><small>Caja de tres · precio final</small><b>$ 54.000</b></span><span class="eno-btn eno-btn--primary eno-btn--sm">Comprar</span></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Variante creador de contenido -->
+        <div class="phone__body" data-variant="creador" hidden>
+          <div class="phone__who">
+            <span class="eno-avatar eno-avatar--ring" style="width:76px;height:76px;font-size:30.4px">TI</span>
+            <span class="eno-btn eno-btn--primary eno-btn--sm"><i class="eno-icon icon-user-plus" style="font-size:16px"></i>Seguir</span>
+          </div>
+          <div class="phone__name">Tomás Ibarra</div>
+          <div class="xs t2 phone__meta"><i class="eno-icon icon-video" style="font-size:15px"></i>Enólogo y divulgador</div>
+          <div class="xs t2 phone__stats"><span><b>8.640</b> seguidores</span><span><b>42</b> publicaciones</span></div>
+          <div class="phone__h">Publicaciones exclusivas</div>
+          <article class="eno-card">
+            <div style="position:relative"><div class="eno-ph has-img" style="aspect-ratio:16/9;background-image:url(assets/img/copas-barricas.jpg);background-size:cover"></div><span class="eno-post__play"><i class="eno-icon icon-play" style="font-size:24px"></i></span><div style="position:absolute;left:12px;top:12px"><span class="eno-tag eno-tag--exclusivo"><i class="eno-icon icon-lock"></i>Exclusivo</span></div></div>
+            <div class="eno-exp__body">
+              <div><h3>Iniciación a la cata, en seis videos</h3><div class="eno-exp__by">Curso en video · 6 clases</div></div>
+              <div class="eno-exp__meta"><span><i class="eno-icon icon-users"></i>312 personas ya accedieron</span></div>
+              <div class="eno-exp__foot"><span class="eno-pricebox"><small>Pago único · Precio final</small><b>$ 9.500</b></span><span class="eno-btn eno-btn--primary eno-btn--sm">Acceder</span></div>
+            </div>
+          </article>
+        </div>
       </div>
       <p class="mock-note" aria-hidden="true">Perfil ilustrativo. Nombres y datos ficticios.</p>
     </div>

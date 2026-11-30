@@ -348,6 +348,17 @@
     tarjetas.forEach(function (k) { grid.appendChild($('[data-card="' + k + '"]', grid)); });
   }
 
+  // El teléfono del hero muestra un perfil de ejemplo acorde a lo elegido.
+  var TELEFONO = {
+    sommelier: 'Ejemplo ilustrativo del perfil de una sommelier en Enosfera, con su próxima cata',
+    productor: 'Ejemplo ilustrativo del perfil de una finca en Enosfera, con una preventa en curso',
+    creador: 'Ejemplo ilustrativo del perfil de un divulgador en Enosfera, con un curso exclusivo'
+  };
+  function mostrarTelefono(clave) {
+    $$('.phone__body').forEach(function (b) { b.hidden = b.dataset.variant !== clave; });
+    $('#hero-mock').setAttribute('aria-label', TELEFONO[clave]);
+  }
+
   function aplicarPersona(clave, desplazar) {
     var c = PERSONAS[clave];
     if (!c) return;
@@ -359,6 +370,7 @@
     $('#ej-titulo').textContent = c.ejemplo[0];
     $('#ej-boton').textContent = c.ejemplo[1];
     intro.hidden = false;
+    mostrarTelefono(clave);
     ordenar(c.orden, c.tarjetas);
     try {
       var u = new URL(location.href);

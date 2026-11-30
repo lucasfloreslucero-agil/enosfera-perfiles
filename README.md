@@ -18,7 +18,7 @@ Versión de la landing en la que el contenido se ordena según cómo quiere part
 | Sommelier | Qué ganás · Cómo se cobra · Qué podés hacer · Preventas | Una cata a $ 50.000 |
 | Creador de contenido | Qué ganás · Cómo se cobra · Qué podés hacer · Preventas | Un curso a $ 50.000 |
 
-   También cambia el orden de las tarjetas de "Qué podés hacer" y queda preseleccionado el perfil en el formulario.
+   También cambia el teléfono de la primera pantalla (una sommelier con su cata, una finca con su preventa o un divulgador con su curso), el orden de las tarjetas de "Qué podés hacer" y el perfil preseleccionado en el formulario. Sin perfil elegido, el teléfono muestra el ejemplo de la sommelier. En el celular, el teléfono se muestra sin la foto de fondo y recortado abajo.
 3. Después siguen las secciones comunes: ecosistema conectado, miembros, cómo participar, preguntas frecuentes y cierre.
 
 Cada perfil tiene su link para compartir o usar en campañas: `?perfil=productor`, `?perfil=sommelier` o `?perfil=creador`.
