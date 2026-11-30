@@ -44,6 +44,17 @@ Para que la página no se alargue: "Para quién es" (lo reemplaza el selector), 
 - **Preguntas frecuentes:** doce preguntas, sin temas repetidos. Las ocho primeras vienen de enosfera-fundadores.
 - **Sin "Botón de arrepentimiento"** en el pie. Va a ser obligatorio cuando la plataforma venda.
 
+## Fotos de personas
+
+Los avatares de los perfiles ficticios usan retratos de Unsplash con licencia gratuita (permite uso comercial sin atribución obligatoria), guardados en `assets/img/personas/` a 240 × 240 px y sin metadatos:
+
+| Archivo | Perfil ficticio | Foto original |
+|---|---|---|
+| `lucia.jpg` | Lucía Barrera, sommelier | [photo-1592621385645](https://images.unsplash.com/photo-1592621385645-e41659e8aabe) |
+| `tomas.jpg` | Tomás Ibarra, divulgador | [photo-1677543167033](https://images.unsplash.com/photo-1677543167033-af3c688aa4df) |
+| `finca.jpg` | Finca Dos Acequias | [photo-1656338997878](https://images.unsplash.com/photo-1656338997878-279d71d48f6e) |
+| `pedemonte.jpg` | Vinos del Pedemonte | [photo-1763581202218](https://images.unsplash.com/photo-1763581202218-02c556418988) |
+
 ## Formulario
 
 Envía a la misma planilla que las otras versiones. El dato `landing: "Enosfera · perfiles"` viaja en el envío, pero el script actual no lo guarda. Para revisar los estados sin enviar nada: `?demo=ok` o `?demo=error`.
