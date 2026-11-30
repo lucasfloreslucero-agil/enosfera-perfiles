@@ -71,6 +71,12 @@ Si se cambia `Code.gs`, hay que pegarlo en el proyecto de Apps Script y publicar
 
 Para revisar los estados del formulario sin enviar nada: `?demo=ok` o `?demo=error`.
 
+## Analítica
+
+Google Analytics 4 en la cuenta **hola.enosfera@gmail.com**: cuenta "Enosfera", propiedad "enosfera.com.ar" (Argentina, pesos), flujo web "Landing enosfera.com.ar". La etiqueta de Google (`GTM-N69BQD7W`) está en el `<head>` de las tres páginas. La medición mejorada registra vistas, desplazamiento, clics de salida y otras interacciones sin código extra.
+
+Cada postulación enviada manda el evento `generate_lead` con `tipo`, `perfil` y `recorrido`, sin datos personales. Conviene marcarlo como evento clave en Analytics (Administrar → Eventos clave). La política de privacidad (punto 10) informa el uso de Analytics.
+
 ## Pendientes antes de difundir
 
 - Validar con asesoría legal las afirmaciones sobre preventas, devoluciones, transferencias y cargos.

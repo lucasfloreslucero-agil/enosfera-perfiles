@@ -252,7 +252,13 @@
 
     status = 'sending';
     render();
-    send(v).then(function () { status = 'ok'; }, function () { status = 'error'; }).then(function () {
+    send(v).then(function () {
+      status = 'ok';
+      // Conversión para Google Analytics: sin datos personales, solo el tipo y el perfil.
+      if (!DEMO && typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', { tipo: v.modo, perfil: v.perfil, recorrido: v.recorrido });
+      }
+    }, function () { status = 'error'; }).then(function () {
       render();
       modal.scrollTop = 0;
     });
