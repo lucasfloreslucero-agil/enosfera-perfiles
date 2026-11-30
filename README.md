@@ -52,8 +52,8 @@ Los avatares de los perfiles ficticios usan retratos de Unsplash con licencia gr
 |---|---|---|
 | `lucia.jpg` | Lucía Barrera, sommelier | [photo-1592621385645](https://images.unsplash.com/photo-1592621385645-e41659e8aabe) |
 | `tomas.jpg` | Tomás Ibarra, divulgador | [photo-1677543167033](https://images.unsplash.com/photo-1677543167033-af3c688aa4df) |
-| `finca.jpg` | Finca Dos Acequias | [photo-1656338997878](https://images.unsplash.com/photo-1656338997878-279d71d48f6e) |
-| `pedemonte.jpg` | Vinos del Pedemonte | [photo-1763581202218](https://images.unsplash.com/photo-1763581202218-02c556418988) |
+| `finca-vina.jpg` | Finca Dos Acequias | Foto propia del proyecto (carpeta "Imágenes" de Drive), viñedo |
+| `pedemonte-vina.jpg` | Vinos del Pedemonte | Foto propia del proyecto (carpeta "Imágenes" de Drive), viñedo |
 
 ## Formulario
 
