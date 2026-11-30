@@ -6,7 +6,7 @@
   // Google Sheets (ver scripts/google-sheets/Code.gs). Es la misma planilla que la
   // landing anterior; la columna "Landing" distingue el origen si el script la tiene.
   // Para revisar los estados sin enviar nada: agregar ?demo=ok o ?demo=error a la URL.
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwHTuY755yx46cH7XBBysmRcGmWrUHfk3t2IgH54J34weBxGDYqIkGmimZyFfd_MGW8rg/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwtGD0_GRoVjnbKD_ILLf5FAh-ZjdaU8gyHfKAn529YcoTfqTgSYgGVVSuLkFe7ZdhtQg/exec';
   var DEMO = new URLSearchParams(location.search).get('demo');
 
   var MIEMBRO = 'Miembro';
@@ -159,21 +159,39 @@
     render();
   }
 
+  // De dónde llegó la persona: parámetros UTM del link o, si no hay, el sitio que la trajo.
+  var ORIGEN = (function () {
+    var q = new URLSearchParams(location.search), partes = [];
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) partes.push(q.get(k)); });
+    if (partes.length) return partes.join(' / ');
+    try {
+      var ref = document.referrer ? new URL(document.referrer).hostname : '';
+      if (ref && ref !== location.hostname) return 'referido: ' + ref;
+    } catch (e) {}
+    return 'directo';
+  })();
+  var RECORRIDO = { productor: 'Productor', sommelier: 'Sommelier', creador: 'Creador de contenido' };
+
   function values() {
     var esMiembro = modo === 'miembro';
+    var perfil = picked('perfil')[0] || '';
     return {
+      modo: esMiembro ? 'Miembro' : 'Proyecto',
+      perfil: perfil,
+      tipo: perfil,
       nombre: form.nombre.value.trim(),
       email: form.email.value.trim(),
       whatsapp: form.whatsapp.value.trim(),
       provincia: form.provincia.value,
-      tipo: picked('perfil')[0] || '',
       red: esMiembro ? '' : form.red.value.trim(),
-      seguidores: esMiembro ? '' : (picked('comunidad')[0] || ''),
+      comunidad: esMiembro ? '' : (picked('comunidad')[0] || ''),
       intereses: picked('intereses'),
-      preventa: esMiembro ? '' : form.proyecto.value.trim(),
-      hoy: esMiembro ? '' : form.hoy.value.trim(),
+      proyecto: esMiembro ? '' : form.proyecto.value.trim(),
+      comercializa: esMiembro ? '' : form.hoy.value.trim(),
+      recorrido: (typeof persona !== 'undefined' && persona && RECORRIDO[persona]) || 'Versión general',
+      origen: ORIGEN,
       acepta: form.acepta.checked,
-      landing: 'Enosfera · perfiles',
+      landing: 'enosfera.com.ar',
       sitio: form.sitio.value
     };
   }

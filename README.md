@@ -58,7 +58,18 @@ Los avatares de los perfiles ficticios usan retratos de Unsplash con licencia gr
 
 ## Formulario
 
-Envía a la misma planilla que las otras versiones. El dato `landing: "Enosfera · perfiles"` viaja en el envío, pero el script actual no lo guarda. Para revisar los estados sin enviar nada: `?demo=ok` o `?demo=error`.
+Todo vive en la cuenta del proyecto, **hola.enosfera@gmail.com**:
+
+- **Planilla:** "Enosfera · Postulaciones", hoja "Postulaciones", compartida como editores con Lucas y Lucho. Columnas: Fecha, Tipo (Proyecto o Miembro), Perfil, Nombre, Email, WhatsApp, Provincia, Sitio o redes, Comunidad, Intereses, Proyecto en mente, Cómo comercializa, Perfil del recorrido (el elegido en la primera pantalla), Origen (UTM del link o sitio de referencia) y Landing.
+- **Script:** proyecto de Apps Script "Enosfera · Formulario de postulaciones" (código en `scripts/google-sheets/Code.gs`), publicado como aplicación web. Su URL está en `ENDPOINT`, en `assets/js/landing.js`.
+- **Aviso al equipo:** cada postulación manda un email a hola.enosfera@gmail.com con los datos; responderlo le escribe a quien se postuló.
+- **Confirmación:** quien se postula recibe un email de "Enosfera" (respuestas a hola@enosfera.com.ar), como máximo uno cada 6 horas por dirección.
+
+Para medir de dónde llegan las postulaciones, compartir links con UTM, por ejemplo `https://enosfera.com.ar/?perfil=productor&utm_source=whatsapp&utm_campaign=bodegas`.
+
+Si se cambia `Code.gs`, hay que pegarlo en el proyecto de Apps Script y publicar una versión nueva de la misma implementación (Implementar → Administrar implementaciones → editar → Versión nueva), así la URL no cambia.
+
+Para revisar los estados del formulario sin enviar nada: `?demo=ok` o `?demo=error`.
 
 ## Pendientes antes de difundir
 
