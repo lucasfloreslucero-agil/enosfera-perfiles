@@ -75,7 +75,9 @@ Para revisar los estados del formulario sin enviar nada: `?demo=ok` o `?demo=err
 
 Google Analytics 4 en la cuenta **hola.enosfera@gmail.com**: cuenta "Enosfera", propiedad "enosfera.com.ar" (Argentina, pesos), flujo web "Landing enosfera.com.ar". La etiqueta de Google (`GTM-N69BQD7W`) está en el `<head>` de las tres páginas. La medición mejorada registra vistas, desplazamiento, clics de salida y otras interacciones sin código extra.
 
-Cada postulación enviada manda el evento `generate_lead` con `tipo`, `perfil` y `recorrido`, sin datos personales. Conviene marcarlo como evento clave en Analytics (Administrar → Eventos clave). La política de privacidad (punto 10) informa el uso de Analytics.
+El ID de medición de GA4 es `G-HYF91GGXC4`.
+
+Cada postulación enviada manda el evento `generate_lead` con `tipo`, `perfil` y `recorrido`, sin datos personales. Los tres parámetros están registrados como dimensiones personalizadas ("Tipo de postulación", "Perfil postulado" y "Perfil del recorrido"). Cuando llegue la primera postulación real, hay que marcar `generate_lead` como evento clave (Administrar → Eventos → Eventos recientes → estrella); Analytics no deja hacerlo antes de recibirlo. La política de privacidad (punto 10) informa el uso de Analytics.
 
 ## Pendientes antes de difundir
 
