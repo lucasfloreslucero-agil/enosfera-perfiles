@@ -12,12 +12,10 @@
   /* ---------- Qué aparece y cómo ---------- */
   // [selector, variante, demora entre hermanos en ms]
   var GRUPOS = [
-    ['main .eyebrow, main .h-sec, main .h-hero, main .lead, main .hero-who, main .persona-now', '', 0],
+    ['main .eyebrow, main .h-sec, main .h-hero, main .lead, main .persona-now', '', 0],
     ['.chooser__opts .persona__opt', 'reveal--zoom', 90],
     ['#inicio .eno-btn', '', 80],
     ['.hero-mock', 'reveal--right', 0],
-    ['.values .value', 'reveal--left', 110],
-    ['#que-ganas .panel', 'reveal--right', 0],
     ['.sell', '', 110],
     ['#preventas .step, #preventas .row', 'reveal--left', 90],
     ['#preventas .card', 'reveal--right', 140],

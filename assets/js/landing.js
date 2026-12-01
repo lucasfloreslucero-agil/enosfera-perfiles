@@ -344,8 +344,8 @@
       eyebrow: 'Para productores y bodegas',
       titulo: 'Lanzá tus próximos vinos junto a tu comunidad.',
       texto: 'Con las preventas, quienes siguen tu proyecto compran por anticipado y acompañan cada etapa, de la cosecha al embotellado. Además, sumás un espacio propio, experiencias en tu bodega y una reputación que crece con cada propuesta.',
-      orden: ['preventas', 'que-ganas', 'que-hacer', 'pagos'],
-      tarjetas: ['lanzamientos', 'catas', 'comunidades', 'cursos'],
+      orden: ['preventas', 'que-hacer', 'pagos'],
+      tarjetas: ['lanzamientos', 'espacio', 'catas', 'cursos'],
       ejemplo: ['Una visita a la bodega a $ 50.000', 'Reservá tu lugar']
     },
     sommelier: {
@@ -353,8 +353,8 @@
       eyebrow: 'Para sommeliers',
       titulo: 'Tus catas y tus cursos, organizados y cobrados en un solo lugar.',
       texto: 'Publicás tu propuesta, definís el precio y los cupos, y Enosfera se ocupa de la inscripción, el cobro y la lista de participantes. Así sabés de antemano cuánto vas a recibir por cada lugar.',
-      orden: ['que-ganas', 'pagos', 'que-hacer', 'preventas'],
-      tarjetas: ['catas', 'cursos', 'comunidades', 'lanzamientos'],
+      orden: ['que-hacer', 'pagos', 'preventas'],
+      tarjetas: ['catas', 'cursos', 'espacio', 'lanzamientos'],
       ejemplo: ['Una cata a $ 50.000', 'Reservá tu lugar']
     },
     creador: {
@@ -362,13 +362,13 @@
       eyebrow: 'Para creadores de contenido',
       titulo: 'Convertí tu audiencia en una comunidad que te elige.',
       texto: 'Publicá contenidos abiertos y exclusivos, ofrecé cursos y experiencias, y cobrá con Mercado Pago en un espacio con tu nombre, que no depende del algoritmo de ninguna red.',
-      orden: ['que-ganas', 'pagos', 'que-hacer', 'preventas'],
-      tarjetas: ['cursos', 'comunidades', 'catas', 'lanzamientos'],
+      orden: ['que-hacer', 'pagos', 'preventas'],
+      tarjetas: ['cursos', 'espacio', 'catas', 'lanzamientos'],
       ejemplo: ['Un curso a $ 50.000', 'Acceder al curso']
     }
   };
-  var ORDEN_BASE = ['que-ganas', 'que-hacer', 'preventas', 'pagos'];
-  var TARJETAS_BASE = ['catas', 'cursos', 'lanzamientos', 'comunidades'];
+  var ORDEN_BASE = ['que-hacer', 'preventas', 'pagos'];
+  var TARJETAS_BASE = ['espacio', 'catas', 'cursos', 'lanzamientos'];
   var persona = null;
   var recorrido = $('#recorrido'), intro = $('#para-vos');
 

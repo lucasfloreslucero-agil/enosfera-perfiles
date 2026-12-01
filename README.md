@@ -16,17 +16,21 @@ Versión de la landing en la que el contenido se ordena según cómo quiere part
 
 | Perfil | Orden de las secciones | Ejemplo de cobro |
 |---|---|---|
-| Sin elegir | Qué ganás · Qué podés hacer · Preventas · Cómo se cobra | Una cata a $ 50.000 |
-| Productor | Preventas · Qué ganás · Qué podés hacer · Cómo se cobra | Una visita a la bodega a $ 50.000 |
-| Sommelier | Qué ganás · Cómo se cobra · Qué podés hacer · Preventas | Una cata a $ 50.000 |
-| Creador de contenido | Qué ganás · Cómo se cobra · Qué podés hacer · Preventas | Un curso a $ 50.000 |
+| Sin elegir | Qué podés hacer · Preventas · Cómo se cobra | Una cata a $ 50.000 |
+| Productor | Preventas · Qué podés hacer · Cómo se cobra | Una visita a la bodega a $ 50.000 |
+| Sommelier | Qué podés hacer · Cómo se cobra · Preventas | Una cata a $ 50.000 |
+| Creador de contenido | Qué podés hacer · Cómo se cobra · Preventas | Un curso a $ 50.000 |
 
    También cambia el teléfono de la primera pantalla (una sommelier con su cata, una finca con su preventa o un divulgador con su curso), el orden de las tarjetas de "Qué podés hacer" y el perfil preseleccionado en el formulario. Sin perfil elegido, el teléfono muestra el ejemplo de la sommelier. En el celular, el teléfono se muestra sin la foto de fondo y recortado abajo.
-3. Después siguen las secciones comunes: ecosistema conectado, miembros, cómo participar, preguntas frecuentes y cierre.
+3. Después siguen las secciones comunes: para quienes disfrutan el vino (con el gráfico de comunidades), cómo participar, preguntas frecuentes y cierre.
 
 Cada perfil tiene su link para compartir o usar en campañas: `?perfil=productor`, `?perfil=sommelier` o `?perfil=creador`.
 
 Los textos de cada perfil y el orden están en `PERSONAS`, dentro de `assets/js/landing.js`.
+
+## Segunda pasada (diciembre de 2026)
+
+Para simplificar y evitar repeticiones: el encabezado usa "El mundo del vino en tus manos" como título; "Qué ganás" se fusionó con "Qué podés hacer" (espacio propio, catas y experiencias, cursos y contenidos, preventas); "Un ecosistema conectado" se fusionó con "Para quienes disfrutan el vino"; preventas se explica en cuatro pasos.
 
 ## Qué se sacó respecto de Ecosistema
 
@@ -43,8 +47,8 @@ Para que la página no se alargue: "Para quién es" (lo reemplaza el selector), 
 
 ## Contenido
 
-- **Preventas:** se usa siempre "preventa", no "compra anticipada".
-- **Preguntas frecuentes:** doce preguntas, sin temas repetidos. Las ocho primeras vienen de enosfera-fundadores.
+- **Preventas:** el nombre es "preventa"; para explicarla se habla de "compras anticipadas", nunca de inversión. Se explica una sola vez, en la sección Preventas, en cuatro pasos; lo demás (devolución si no se llega al objetivo, comprobante) va en preguntas frecuentes.
+- **Preguntas frecuentes:** trece preguntas, sin temas repetidos. Guardan lo que no entra en las secciones: costo cero, devolución de preventas, comprobante, valoraciones y estadísticas del panel.
 - **Sin "Botón de arrepentimiento"** en el pie. Va a ser obligatorio cuando la plataforma venda.
 
 ## Fotos de personas
