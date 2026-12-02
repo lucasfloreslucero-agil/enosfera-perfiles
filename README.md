@@ -6,8 +6,8 @@ Versión de la landing en la que el contenido se ordena según cómo quiere part
 - **Dominio:** DNS en Cloudflare (cuenta de Lucho), con cuatro registros A a GitHub Pages y `www` como CNAME a `lucasfloreslucero-agil.github.io`, todos sin proxy. El archivo `CNAME` del repo conecta el dominio; HTTPS es obligatorio. La página anterior "Muy pronto" sigue en el Worker `enosfera` de Cloudflare, sin dominio.
 - **Publicación:** GitHub Pages desde la rama `main` (raíz). Cada push a `main` actualiza el sitio.
 - **Estado:** publicada y abierta a buscadores (`robots.txt` y `sitemap.xml` en la raíz). Términos y Privacidad siguen con `noindex` mientras sean preliminares.
-- **Vista previa al compartir:** `assets/img/og-enosfera.jpg` (1200 × 630), con etiquetas Open Graph en `index.html`.
-- **Links de difusión:** links cortos por canal y perfil, como `enosfera.com.ar/wa/productores` (canales `wa`, `ig`, `fb`, `in`, `mail`, `qr`; perfiles `productores`, `sommeliers`, `creadores`). Cada uno es una página que redirige a la landing con `?perfil=` y UTM de la campaña `lanzamiento`, con la misma vista previa. Se generan con `python3 scripts/links-cortos.py`. La lista está en la pestaña "Links de difusión" de la planilla, junto con los links completos con UTM para casos más detallados.
+- **Vista previa al compartir:** `assets/img/og-enosfera-2.jpg` (1200 × 630), con etiquetas Open Graph en `index.html`.
+- **Links de difusión:** links cortos por canal y perfil, como `enosfera.com.ar/wa/productores` (canales `wa`, `ig`, `fb`, `in`, `mail`, `qr`; perfiles `productores`, `sommeliers`, `creadores`, `miembros`). Cada uno es una página que redirige a la landing con `?perfil=` y UTM de la campaña `lanzamiento`, con la misma vista previa. Se generan con `python3 scripts/links-cortos.py`. La lista está en la pestaña "Links de difusión" de la planilla, junto con los links completos con UTM para casos más detallados.
 
 ## Cómo funciona
 
