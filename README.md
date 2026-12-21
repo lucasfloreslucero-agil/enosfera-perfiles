@@ -9,6 +9,10 @@ Versión de la landing en la que el contenido se ordena según cómo quiere part
 - **Vista previa al compartir:** `assets/img/og-enosfera-2.jpg` (1200 × 630), con etiquetas Open Graph en `index.html`.
 - **Links de difusión:** links cortos por canal y perfil, como `enosfera.com.ar/wa/productores` (canales `wa`, `ig`, `fb`, `in`, `mail`, `qr`; perfiles `productores`, `sommeliers`, `creadores`, `miembros`). Cada uno es una página que redirige a la landing con `?perfil=` y UTM de la campaña `lanzamiento`, con la misma vista previa. Se generan con `python3 scripts/links-cortos.py`. La lista está en la pestaña "Links de difusión" de la planilla, junto con los links completos con UTM para casos más detallados.
 
+## Diseño (diciembre de 2026)
+
+Desde el 21/12 la portada usa el sistema de diseño nuevo. `index.html` se genera en el repo [enosfera-landing-ds](https://github.com/lucasfloreslucero-agil/enosfera-landing-ds) (rama `produccion`, `python3 fuente/build.py`) y se copia acá junto con `img/`. Los textos, el formulario y el recorrido por perfil se editan en `fuente/index.src.html` de ese repo. `assets/css` y `assets/js` siguen sirviendo a términos, privacidad y la página 404.
+
 ## Cómo funciona
 
 1. La primera pantalla de la landing pregunta **"¿Cómo te gustaría conocer Enosfera?"**, con Productor, Sommelier, Creador de contenido y "Disfruto el vino", más "Prefiero ver todo". Al elegir, la landing se actualiza y baja a la pantalla siguiente, que cuenta qué es Enosfera y muestra el teléfono del perfil elegido. Debajo de los botones se lee el perfil y "Cambiar perfil", que vuelve a la primera pantalla. Con `?perfil=` en el link, la landing se abre ya personalizada y directo en esa segunda pantalla. "Disfruto el vino" y "Prefiero ver todo" muestran la versión general.
