@@ -22,7 +22,7 @@ CANALES = {
     'qr': ('qr', 'impreso', 'QR impreso'),
 }
 # subcarpeta: valor de ?perfil= ('' = versión general)
-PERFILES = {'': '', 'productores': 'productor', 'sommeliers': 'sommelier', 'creadores': 'creador', 'miembros': 'miembro'}
+PERFILES = {'': '', 'productores': 'productor', 'vinotecas': 'vinoteca', 'sommeliers': 'sommelier', 'creadores': 'creador', 'miembros': 'miembro'}
 
 PLANTILLA = '''<!doctype html>
 <html lang="es-AR">
@@ -36,7 +36,7 @@ PLANTILLA = '''<!doctype html>
 <meta property="og:locale" content="es_AR">
 <meta property="og:url" content="https://enosfera.com.ar/">
 <meta property="og:title" content="Enosfera · El mundo del vino en tus manos">
-<meta property="og:description" content="Enosfera es la plataforma donde productores, sommeliers y creadores tienen su espacio propio para ofrecer catas, cursos y productos en preventa.">
+<meta property="og:description" content="Enosfera te conecta con quienes hacen y comparten el vino. Seguí a bodegas, vinotecas y sommeliers, aprendé en sus catas y cursos y apoyá sus proyectos en preventa.">
 <meta property="og:image" content="https://enosfera.com.ar/assets/img/og-enosfera-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

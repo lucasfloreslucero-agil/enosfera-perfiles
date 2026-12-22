@@ -1,6 +1,8 @@
 /**
- * Recibe las postulaciones de enosfera.com.ar, las guarda como filas en la hoja
- * "Postulaciones", avisa al equipo por email y confirma la recepción a quien se postula.
+ * Recibe los dos formularios de enosfera.com.ar y guarda cada uno en su hoja: "Miembros" (quienes
+ * se suman desde la landing principal) y "Anfitriones" (postulaciones). Avisa al equipo por email y
+ * le confirma la recepción a cada persona. Las hojas se crean solas con el primer registro.
+ * La hoja "Postulaciones" conserva lo recibido hasta diciembre de 2026 y este script no la toca.
  *
  * Instalación (en la cuenta de Enosfera, hola.enosfera@gmail.com):
  *   1. En script.google.com crear un proyecto, pegar este archivo y guardar
@@ -8,20 +10,26 @@
  *   2. Implementar → Nueva implementación → Aplicación web
  *      (Ejecutar como: yo · Quién tiene acceso: cualquier persona).
  *   3. Autorizar los permisos (planillas y envío de email).
- *   4. La URL que termina en /exec va en ENDPOINT, en assets/js/landing.js.
+ *   4. La URL que termina en /exec va en ENDPOINT, en fuente/build.py del repo enosfera-landing-ds.
  * Cada cambio en este archivo necesita una versión nueva de la implementación
  * (Implementar → Administrar implementaciones → editar → Versión nueva).
  */
 // Planilla "Enosfera · Postulaciones" de hola.enosfera@gmail.com. Si el script está pegado
 // dentro de la planilla (Extensiones → Apps Script), puede quedar vacío.
 const ID_PLANILLA = '1f0PkpULpubIqrNMYfsnEpZxhFf_W08r29yHL-BkGtaQ';
-const HOJA = 'Postulaciones';
 
 function planilla() {
   return ID_PLANILLA ? SpreadsheetApp.openById(ID_PLANILLA) : SpreadsheetApp.getActiveSpreadsheet();
 }
-const COLUMNAS = ['Fecha', 'Tipo', 'Perfil', 'Nombre', 'Email', 'WhatsApp', 'Provincia', 'Sitio o redes',
-  'Comunidad', 'Intereses', 'Proyecto en mente', 'Cómo comercializa', 'Perfil del recorrido', 'Origen', 'Landing'];
+
+// Una hoja por formulario. Cada columna: [título, campo]. "Fecha" se completa sola.
+const HOJAS = {
+  'Miembro': { nombre: 'Miembros', columnas: [['Nombre y apellido', 'nombre'], ['Email', 'email'],
+    ['Cómo prefiere conectar', 'preferencia'], ['Provincia', 'provincia'], ['Origen', 'origen']] },
+  'Anfitrión': { nombre: 'Anfitriones', columnas: [['Perfil', 'perfil'], ['Nombre y apellido', 'nombre'], ['Email', 'email'],
+    ['WhatsApp', 'whatsapp'], ['Provincia', 'provincia'], ['Sitio o red social', 'red'], ['Proyecto', 'proyecto'],
+    ['Origen', 'origen']] }
+};
 
 // A quién avisar de cada postulación nueva. Vacío = la cuenta dueña del script.
 const AVISAR_A = [];
@@ -38,37 +46,31 @@ function doPost(e) {
       return responder({ ok: false, error: 'datos incompletos' });
     }
 
-    // Admite los nombres de campo de la versión anterior del formulario.
     const fila = {
-      tipo: texto(d.modo) || (texto(d.perfil || d.tipo) === 'Miembro' ? 'Miembro' : 'Proyecto'),
-      perfil: texto(d.perfil || d.tipo),
+      tipo: d.modo === 'Miembro' ? 'Miembro' : 'Anfitrión',
+      perfil: texto(d.perfil),
       nombre: texto(d.nombre),
       email: texto(email),
       whatsapp: texto(d.whatsapp),
       provincia: texto(d.provincia),
       red: texto(d.red),
-      comunidad: texto(d.comunidad || d.seguidores),
-      intereses: texto((d.intereses || []).join(', ')),
-      proyecto: texto(d.proyecto || d.preventa),
-      comercializa: texto(d.comercializa || d.hoy),
-      recorrido: texto(d.recorrido),
-      origen: texto(d.origen),
-      landing: texto(d.landing)
+      preferencia: texto((d.intereses || []).join(', ')).replace(/^Prefiere a/, 'A'),
+      proyecto: texto(d.proyecto || d.comercializa, 2000),
+      origen: texto(d.origen)
     };
 
     const candado = LockService.getScriptLock();
     candado.waitLock(10000);
     try {
-      const libro = planilla();
-      const hoja = libro.getSheetByName(HOJA) || libro.insertSheet(HOJA);
+      const libro = planilla(), destino = HOJAS[fila.tipo];
+      const hoja = libro.getSheetByName(destino.nombre) || libro.insertSheet(destino.nombre);
       if (hoja.getLastRow() === 0) {
-        hoja.appendRow(COLUMNAS);
+        const titulos = ['Fecha'].concat(destino.columnas.map(function (c) { return c[0]; }));
+        hoja.appendRow(titulos);
         hoja.setFrozenRows(1);
-        hoja.getRange(1, 1, 1, COLUMNAS.length).setFontWeight('bold');
+        hoja.getRange(1, 1, 1, titulos.length).setFontWeight('bold');
       }
-      hoja.appendRow([new Date(), fila.tipo, fila.perfil, fila.nombre, fila.email, fila.whatsapp, fila.provincia,
-        fila.red, fila.comunidad, fila.intereses, fila.proyecto, fila.comercializa, fila.recorrido, fila.origen,
-        fila.landing]);
+      hoja.appendRow([new Date()].concat(destino.columnas.map(function (c) { return fila[c[1]]; })));
     } finally {
       candado.releaseLock();
     }
@@ -86,18 +88,15 @@ function doPost(e) {
 /** Aviso al equipo con los datos de la postulación. Responder el email le escribe a quien se postuló. */
 function avisarAlEquipo(f) {
   const destino = AVISAR_A.length ? AVISAR_A.join(',') : Session.getEffectiveUser().getEmail();
-  const filas = [['Tipo', f.tipo], ['Perfil', f.perfil], ['Nombre', f.nombre], ['Email', f.email],
-    ['WhatsApp', f.whatsapp], ['Provincia', f.provincia], ['Sitio o redes', f.red], ['Comunidad', f.comunidad],
-    ['Intereses', f.intereses], ['Proyecto en mente', f.proyecto], ['Cómo comercializa', f.comercializa],
-    ['Perfil del recorrido', f.recorrido], ['Origen', f.origen]].filter(function (x) { return x[1]; });
-  const html = '<p><b>Nueva ' + (f.tipo === 'Miembro' ? 'inscripción de miembro' : 'postulación') + ' en enosfera.com.ar</b></p>' +
+  const filas = HOJAS[f.tipo].columnas.map(function (c) { return [c[0], f[c[1]]]; }).filter(function (x) { return x[1]; });
+  const html = '<p><b>Nueva ' + (f.tipo === 'Miembro' ? 'inscripción de miembro' : 'postulación de anfitrión') + ' en enosfera.com.ar</b></p>' +
     '<table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">' +
     filas.map(function (x) { return '<tr><td style="color:#6F553C">' + esc(x[0]) + '</td><td><b>' + esc(x[1]) + '</b></td></tr>'; }).join('') +
-    '</table><p style="font-size:13px;color:#6F553C">Respondé este email para escribirle directamente. Todas las postulaciones están en la planilla "' +
-    esc(planilla().getName()) + '".</p>';
+    '</table><p style="font-size:13px;color:#6F553C">Respondé este email para escribirle directamente. Está guardado en la hoja "' +
+    HOJAS[f.tipo].nombre + '" de la planilla "' + esc(planilla().getName()) + '".</p>';
   MailApp.sendEmail({
     to: destino,
-    subject: (f.tipo === 'Miembro' ? 'Nuevo miembro: ' : 'Nueva postulación: ') + f.nombre + (f.perfil ? ' (' + f.perfil + ')' : ''),
+    subject: f.tipo === 'Miembro' ? 'Nuevo miembro: ' + f.nombre : 'Nuevo anfitrión: ' + f.nombre + (f.perfil ? ' (' + f.perfil + ')' : ''),
     htmlBody: html,
     replyTo: f.email,
     name: 'Formulario de Enosfera'
@@ -113,9 +112,9 @@ function confirmar(f) {
 
   const nombre = f.nombre.split(' ')[0];
   const miembro = f.tipo === 'Miembro';
-  const asunto = miembro ? '¡Gracias por sumarte a Enosfera!' : 'Recibimos tu postulación a Enosfera';
+  const asunto = miembro ? '¡Gracias por sumarte a Enosfera!' : 'Recibimos tu postulación como anfitrión de Enosfera';
   const cuerpo = miembro
-    ? 'Gracias por sumarte a la comunidad de Enosfera. Te vamos a escribir cuando abramos el ingreso de nuevos miembros.'
+    ? 'Gracias por sumarte a Enosfera. Vamos a ir habilitando nuevos ingresos y te escribimos cuando puedas entrar.'
     : 'Recibimos tu postulación. La vamos a leer con atención y te vamos a responder por este medio o por WhatsApp.';
   const html =
     '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1C2738;max-width:560px">' +
@@ -130,8 +129,8 @@ function confirmar(f) {
 }
 
 /** Recorta el texto y evita que la planilla lo interprete como fórmula (por ejemplo "+54..."). */
-function texto(v) {
-  const s = String(v == null ? '' : v).trim().slice(0, 500);
+function texto(v, largo) {
+  const s = String(v == null ? '' : v).trim().slice(0, largo || 500);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
