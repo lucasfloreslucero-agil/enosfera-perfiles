@@ -21,8 +21,8 @@ CANALES = {
     'mail': ('email', 'mensaje', 'Email'),
     'qr': ('qr', 'impreso', 'QR impreso'),
 }
-# subcarpeta: valor de ?perfil= ('' = versión general)
-PERFILES = {'': '', 'productores': 'productor', 'vinotecas': 'vinoteca', 'sommeliers': 'sommelier', 'creadores': 'creador', 'miembros': 'miembro'}
+# subcarpeta: valor de ?perfil= ('' = versión general; 'anfitriones' va a su página sin perfil elegido)
+PERFILES = {'': '', 'anfitriones': 'anfitriones', 'productores': 'productor', 'vinotecas': 'vinoteca', 'sommeliers': 'sommelier', 'creadores': 'creador', 'miembros': 'miembro'}
 
 # Textos e imagen que se ven al compartir: los mismos que og:* en index.html y anfitriones.html.
 INICIO = dict(pagina=BASE, imagen='compartir-inicio.jpg', titulo='Enosfera · La plataforma que te conecta con quienes hacen el vino',
@@ -56,8 +56,9 @@ PLANTILLA = '''<!doctype html>
 
 
 def destino(fuente, medio, perfil):
-    q = (f'perfil={perfil}&' if perfil else '') + f'utm_source={fuente}&utm_medium={medio}&utm_campaign={CAMPANA}'
-    return BASE + '?' + q
+    general = perfil in ('', 'anfitriones')
+    q = ('' if general else f'perfil={perfil}&') + f'utm_source={fuente}&utm_medium={medio}&utm_campaign={CAMPANA}'
+    return BASE + ('anfitriones.html' if perfil == 'anfitriones' else '') + '?' + q
 
 
 def main():
