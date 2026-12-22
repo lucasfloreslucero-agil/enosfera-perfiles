@@ -39,7 +39,7 @@ Todo vive en la cuenta del proyecto, **hola.enosfera@gmail.com**:
 - **Planilla:** "Enosfera · Postulaciones", compartida como editores con Lucas y Lucho. Una hoja por formulario:
   - **Miembros:** Fecha, Nombre y apellido, Email, Cómo prefiere conectar, Provincia, Origen.
   - **Anfitriones:** Fecha, Perfil, Nombre y apellido, Email, WhatsApp, Provincia, Sitio o red social, Proyecto, Origen.
-  - **Postulaciones:** lo recibido con la versión anterior del script. Mientras no se publique la versión nueva del script, todo sigue entrando acá.
+  - **Postulaciones:** lo recibido con la versión anterior del script. Queda como historial desde el 22/12/2026.
 - **Script:** proyecto de Apps Script "Enosfera · Formulario de postulaciones" (código en `scripts/google-sheets/Code.gs`), publicado como aplicación web. Su URL está en `ENDPOINT`, en `fuente/build.py` del repo de la landing.
 - **Aviso al equipo:** cada postulación manda un email a hola.enosfera@gmail.com con los datos; responderlo le escribe a quien se postuló.
 - **Confirmación:** quien se postula recibe un email de "Enosfera" (respuestas a hola@enosfera.com.ar), como máximo uno cada 6 horas por dirección.
