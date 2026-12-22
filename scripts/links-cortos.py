@@ -2,7 +2,7 @@
 
 Cada link es una página mínima que redirige a la landing con el perfil y los UTM, así el link
 que se comparte queda limpio pero la planilla y Analytics siguen sabiendo de dónde llegó la visita.
-Las páginas llevan la misma vista previa que la landing para que WhatsApp y las redes la muestren.
+Las páginas llevan la misma vista previa que la landing a la que llegan (inicio o anfitriones) para que WhatsApp y las redes la muestren.
 
 Uso: python3 scripts/links-cortos.py  (desde la raíz del repo). Vuelve a generar todas las carpetas.
 """
@@ -24,20 +24,26 @@ CANALES = {
 # subcarpeta: valor de ?perfil= ('' = versión general)
 PERFILES = {'': '', 'productores': 'productor', 'vinotecas': 'vinoteca', 'sommeliers': 'sommelier', 'creadores': 'creador', 'miembros': 'miembro'}
 
+# Textos e imagen que se ven al compartir: los mismos que og:* en index.html y anfitriones.html.
+INICIO = dict(pagina=BASE, imagen='compartir-inicio.jpg', titulo='Enosfera · La plataforma que te conecta con quienes hacen el vino',
+              desc='Enosfera te conecta con quienes hacen y comparten el vino. Seguí a bodegas, vinotecas y sommeliers, aprendé en sus catas y cursos y apoyá sus proyectos en preventa.')
+ANFITRIONES = dict(pagina=BASE + 'anfitriones.html', imagen='compartir-anfitriones.jpg', titulo='Enosfera para anfitriones · Conectá con quienes disfrutan el vino',
+                   desc='Tu espacio para que tu comunidad te siga, aprenda con vos y apoye tus proyectos. Para bodegas, vinotecas, sommeliers y creadores de contenido.')
+
 PLANTILLA = '''<!doctype html>
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<title>Enosfera · El mundo del vino en tus manos</title>
+<title>{titulo}</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://enosfera.com.ar/">
+<link rel="canonical" href="{pagina}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Enosfera">
 <meta property="og:locale" content="es_AR">
-<meta property="og:url" content="https://enosfera.com.ar/">
-<meta property="og:title" content="Enosfera · El mundo del vino en tus manos">
-<meta property="og:description" content="Enosfera te conecta con quienes hacen y comparten el vino. Seguí a bodegas, vinotecas y sommeliers, aprendé en sus catas y cursos y apoyá sus proyectos en preventa.">
-<meta property="og:image" content="https://enosfera.com.ar/assets/img/og-enosfera-2.jpg">
+<meta property="og:url" content="{pagina}">
+<meta property="og:title" content="{titulo}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://enosfera.com.ar/assets/img/{imagen}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -62,7 +68,7 @@ def main():
             os.makedirs(ruta, exist_ok=True)
             url = destino(fuente, medio, perfil)
             with open(os.path.join(ruta, 'index.html'), 'w') as f:
-                f.write(PLANTILLA.format(destino=url.replace('&', '&amp;'), destino_js=repr(url)))
+                f.write(PLANTILLA.format(destino=url.replace('&', '&amp;'), destino_js=repr(url), **(INICIO if perfil in ('', 'miembro') else ANFITRIONES)))
             print(f'{BASE}{carpeta}' + (f'/{sub}' if sub else '') + f'  ->  {url}')
 
 
